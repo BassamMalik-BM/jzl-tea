@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: #f4eee4;
+    color: #2e2320;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body { @apply font-sans; overflow-x: clip; }
+  ::selection { background: #8c1d18; color: #fff3d6; }
+  img { user-select: none; -webkit-user-drag: none; }
+  :focus-visible { outline: 2px solid #8c1d18; outline-offset: 3px; border-radius: 4px; }
+}
+
+@layer components {
+  /* Small caps-style label. Arabic must never be letter-spaced or the letters stop joining. */
+  .label {
+    @apply text-[0.7rem] font-semibold uppercase tracking-label;
+  }
+  [dir='rtl'] .label { letter-spacing: 0; font-size: 0.85rem; text-transform: none; }
+
+  .arch { border-radius: 999px 999px 0 0; }
+  .arch-sm { border-radius: 220px 220px 0 0; }
+
+  /* Soft LED halo, like the backlit niches in the café */
+  .halo { box-shadow: 0 0 0 1px rgba(255, 243, 214, 0.9), 0 0 28px 6px rgba(255, 226, 160, 0.55), 0 0 90px 10px rgba(255, 214, 140, 0.25); }
+
+  .container-x { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12; }
+
+  .btn-pour {
+    @apply relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-tea px-7 py-4 text-[0.95rem] font-medium text-halo transition-colors;
+  }
+  .btn-pour::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #2e2320;
+    transform: translateY(101%);
+    border-radius: 45% 45% 0 0;
+    transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1), border-radius 0.6s;
+  }
+  .btn-pour:hover::before { transform: translateY(0); border-radius: 0; }
+  .btn-pour > * { position: relative; }
+
+  .link-pour { position: relative; display: inline-block; padding-bottom: 2px; }
+  .link-pour::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: var(--origin, left);
+    transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  [dir='rtl'] .link-pour::after { --origin: right; }
+  .link-pour:hover::after, .link-pour[aria-current='page']::after { transform: scaleX(1); }
+}
+
+/* Film grain over everything; very light so photos keep their warmth */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-1%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes drip {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+.drip { animation: drip 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+@keyframes steam {
+  0% { stroke-dashoffset: 60; opacity: 0; }
+  30% { opacity: 0.7; }
+  100% { stroke-dashoffset: -60; opacity: 0; }
+}
+.steam path { stroke-dasharray: 30 60; animation: steam 3.6s ease-in-out infinite; }
+.steam path:nth-child(2) { animation-delay: 1.2s; }
+.steam path:nth-child(3) { animation-delay: 2.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
